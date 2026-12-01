@@ -16,7 +16,7 @@ Chaque planète a **sa propre** gravité et **ses propres** fonctions. Elles por
 
 Un **namespace** (espace de noms) regroupe des noms sous une étiquette :
 
-```cpp
+```
 namespace mars {
     const double GRAVITE = 3.71;
 }
@@ -40,7 +40,7 @@ L'opérateur `::` (opérateur de résolution de portée) indique dans quel names
 
 ---
 
-## 🌍 Partie 1 : le namespace `espace`
+## Partie 1 : le namespace `espace`
 
 Créez un namespace `espace` qui contient **4 namespaces imbriqués** : `terre`, `lune`, `mars` et `jupiter`.
 
@@ -64,22 +64,11 @@ Chacun contient **exactement les mêmes noms** :
 
 ---
 
-## 🖨️ Partie 2 : le namespace `affichage`
-
-Créez un namespace `affichage` avec deux fonctions :
-
-| Fonction | Rôle |
-|---|---|
-| `titre(std::string texte)` | Affiche `===== texte =====` |
-| `ligne(std::string planete, double ressenti, double saut)` | Affiche une ligne du tableau (voir la sortie attendue) |
-
-💡 Pour aligner les colonnes, utilisez `std::setw`, `std::left`, `std::right`, `std::fixed` et `std::setprecision` (`#include <iomanip>`).
-
 ⚠️ N'utilisez **pas** `using namespace std;` dans cet exercice : écrivez `std::cout`, `std::string`, etc.
 
 ---
 
-## 🚀 Partie 3 : le `main`
+## Partie 2 : le `main`
 
 Avec une masse de `60` kg et un saut de `0.5` m sur Terre, affichez une ligne par planète, en utilisant **une technique différente pour chacune** :
 
@@ -94,7 +83,7 @@ Affichez enfin la gravité de Mars.
 
 ---
 
-## 🧪 Sortie attendue
+## Sortie attendue
 
 ```
 ===== Voyage dans le systeme solaire =====
@@ -106,33 +95,3 @@ Gravite de Mars : 3.71 m/s2
 ```
 
 ---
-
-## ▶️ Compiler et exécuter
-
-```
-g++ -std=c++17 planetes.cpp -o planetes
-./planetes
-```
-
----
-
-## ❓ Questions
-
-1. Dans le bloc de Mars, après `using namespace espace::mars;`, écrivez `nom()` au lieu de `espace::mars::nom()`. Le compilateur répond :
-   ```
-   error: call of overloaded 'nom()' is ambiguous
-   ```
-   Pourquoi ?
-2. Que se passe-t-il si on écrit `using namespace espace::terre;` puis `using namespace espace::mars;` en haut du fichier, et qu'on appelle `ressenti(60)` ?
-3. Pourquoi, dans `espace::mars`, peut-on écrire `terre::GRAVITE` au lieu de `espace::terre::GRAVITE` ?
-4. Pourquoi est-il déconseillé d'écrire `using namespace std;` dans un fichier `.h` ?
-5. C++17 permet d'écrire `namespace espace::mars { ... }`. Que fait cette écriture ?
-
----
-
-## ⭐ Pour aller plus loin
-
-- Ajoutez une planète (`venus`, gravité `8.87`) **sans modifier** les autres namespaces.
-- Demandez à l'utilisateur sa masse et la hauteur de son saut avec `std::cin`.
-- Ajoutez dans chaque planète une fonction `chute(double hauteur)` qui renvoie le temps de chute d'un objet, avec la formule `sqrt(2 * hauteur / GRAVITE)` (`#include <cmath>`).
-- Découpez le programme en fichiers : `espace.h`, `affichage.h` et `main.cpp`.
